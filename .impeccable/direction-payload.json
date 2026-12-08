@@ -1,0 +1,98 @@
+{
+  "title": "Choose the look for Parchi (your Secret Santa)",
+  "question": "Name idea: Parchi (the paper slip you draw a name from). The roll dealt the lottery-ticket world. Keep it, take an alternate, or re-roll.",
+  "options": [
+    {
+      "id": "assigned",
+      "label": "Lucky Draw Ticket",
+      "kicker": "THE ROLL",
+      "lineage": "Indian state lottery tickets & draw-day result sheets",
+      "thesis": "Joining issues you a numbered ticket; draw day turns it into a scratch-off that hides your giftee.",
+      "palette": ["#E5007D", "#FFC20E", "#00A19A", "#1B1446", "#FFFFFF"],
+      "materials": ["guilloche security print", "perforated ticket stock", "silver scratch panel", "red serial numerals"],
+      "viewport": "Drenched magenta page; one big white ticket fills the phone, PARCHI wordmark, serial number, DRAW DATE box, and a marigold JOIN stub you tear off.",
+      "risk": "Reads like a cheap raffle if the guilloche and type are set timidly.",
+      "raised": [
+        {"from": "challenger-ticket-wallet", "raise": "Every state stamps itself onto the ticket (ISSUED, DRAWN, VOID); nothing just disappears."},
+        {"from": "challenger-split-flap", "raise": "The draw itself plays as a character cascade, serials rolling before they settle."},
+        {"from": "challenger-warm-app", "raise": "Marigold is reserved for things you can press, nowhere else."}
+      ],
+      "hero": "https://impeccable.style/worlds/cards/vernacular-ephemera-jet-age-ticket-wallet-hero.webp"
+    },
+    {
+      "id": "model-pick",
+      "label": "Confidential Inter-office Envelope",
+      "kicker": "IMPECCABLE’S PICK",
+      "lineage": "brown string-tie office envelopes with routing grids",
+      "thesis": "Each party is a kraft envelope; players are names on the routing grid, and the reveal is unwinding the red string.",
+      "palette": ["#B8864B", "#C8102E", "#1E2A44", "#F2E6CF"],
+      "materials": ["kraft paper", "red string & button", "rubber stamps", "typewriter fill-ins"],
+      "viewport": "A full-height kraft envelope, CONFIDENTIAL stamped red, the routing grid listing who’s playing.",
+      "risk": "The most familiar office-party move; kraft and stamps are a common 'secret' trope."
+    },
+    {
+      "id": "challenger-split-flap",
+      "label": "Station Departure Board",
+      "verdict": "competitive",
+      "lineage": "railway & airport split-flap boards",
+      "thesis": "Players are rows on the board; the draw clacks every flap until each row lands on a destination.",
+      "palette": ["#111111", "#F4F4F0", "#FFB000", "#B3261E"],
+      "materials": ["matte black flaps", "brushed steel frame", "amber row lamps"],
+      "viewport": "A black board filling the phone: PARCHI — DEPARTURES, one row per player.",
+      "case": "Strong product clarity (the draw as a flap cascade); weaker identification with gifting and warmth.",
+      "risk": "Cold and transit-like for a gifting game.",
+      "hero": "https://impeccable.style/worlds/cards/signals-instruments-split-flap-concourse-hero.webp"
+    },
+    {
+      "id": "challenger-ticket-wallet",
+      "label": "Jet-age Ticket Wallet",
+      "verdict": "competitive",
+      "lineage": "1960s airline coupon books",
+      "thesis": "The party is a coupon book; each step tears off and stamps itself.",
+      "palette": ["#14285A", "#D7262E", "#FFFFFF", "#6B3FA0"],
+      "materials": ["carbon-copy coupons", "route arcs", "baggage tags"],
+      "viewport": "A navy wallet with the party coupon on top, carbon numerals and a red stamp.",
+      "case": "Same ticket logic as the roll but colder; the lottery version is closer to a 'draw'.",
+      "risk": "Feels like travel, not a party.",
+      "hero": "https://impeccable.style/worlds/cards/vernacular-ephemera-jet-age-ticket-wallet-hero.webp"
+    },
+    {
+      "id": "challenger-character-goods",
+      "label": "Character Goods Catalog",
+      "verdict": "declined",
+      "lineage": "pastel mascot catalogs",
+      "thesis": "Every player becomes a rounded mascot in a ranked pastel grid.",
+      "palette": ["#FFD6E0", "#C9F0FF", "#FFFFFF", "#FF5C8A"],
+      "materials": ["flat pastel fills", "white keylines"],
+      "viewport": "A pastel grid of player mascots.",
+      "case": "Too close to the kiddy look you rejected.",
+      "kept": "Each player gets a fixed personal mark (a ticket serial).",
+      "risk": "Childish."
+    },
+    {
+      "id": "challenger-zoo-map",
+      "label": "Zoo Guide Map",
+      "verdict": "declined",
+      "lineage": "flat-colour guide maps",
+      "thesis": "Each screen is one swelling lobe of flat colour.",
+      "palette": ["#8ED462", "#F5F1E4", "#FF705D", "#2BA0FF"],
+      "materials": ["flat colour lobes", "capsule controls"],
+      "viewport": "A green lobe swelling across the phone.",
+      "case": "No link to gifting or drawing names.",
+      "kept": "Total colour commitment: the page ground is the colour, not a neutral.",
+      "risk": "Decorative without meaning here."
+    }
+  ],
+  "reroll": {"registers": ["safer", "bolder"]},
+  "buildPath": {"value": "code"},
+  "canon": true,
+  "canonCard": {
+    "label": "Clean modern app",
+    "thesis": "Soft cards on a tinted ground, one bright action colour, friendly labels.",
+    "palette": ["#FFF7F2", "#FFFFFF", "#1F1F1F", "#E4572E"],
+    "materials": ["rounded cards", "spring press feedback"],
+    "viewport": "Party name, one big button, players as a tidy list.",
+    "risk": "Looks like every other app; the 'generic' you already pushed back on."
+  },
+  "steer": true
+}
