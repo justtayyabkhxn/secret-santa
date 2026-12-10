@@ -23,7 +23,7 @@ export default async function Admin({ params }: PageProps<"/admin/[key]">) {
         <Ticket
           stub={
             <>
-              <ShareButton path={`/j/${g.joinCode}`} text={`You're in our Secret Santa "${g.name}"! Grab your ticket:`} />
+              <ShareButton path={`/j/${g.joinCode}`} text={`You're in "${g.name}" at Aliya ki Party! Grab your ticket:`} />
               <p className="mt-2.5 text-center text-sm text-ink/60">Post it in the group chat. Everyone adds their name and what they’d like.</p>
             </>
           }

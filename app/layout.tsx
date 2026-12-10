@@ -13,7 +13,7 @@ const shoulders = Big_Shoulders({
 });
 
 export const metadata: Metadata = {
-  title: "Secret Santa",
+  title: "Aliya ki Party",
   description: "A lucky draw for friends and office. One link, one scratch.",
 };
 

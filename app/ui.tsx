@@ -11,7 +11,7 @@ export function Masthead({ sub }: { sub?: string }) {
   return (
     <header className="mb-6 text-center">
       <p className="font-display text-[3.4rem] leading-[0.85] font-black tracking-tight text-white uppercase [text-shadow:0_3px_0_var(--color-night-deep)]">
-        Secret<br />Santa
+        Aliya ki<br />Party
       </p>
       <div className="mx-auto mt-3 flex max-w-[16rem] items-center gap-2 text-[11px] font-bold tracking-[0.3em] text-marigold uppercase">
         <span className="h-px flex-1 bg-marigold/60" />Lucky draw<span className="h-px flex-1 bg-marigold/60" />

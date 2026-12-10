@@ -27,7 +27,7 @@ Secrets are enforced on the server, not by promise. Players see only who's playi
 - Not built: email, login, exclusions (e.g. couples), re-draw.
 
 ## Brand Commitments
-- The name is "Secret Santa". The user rejected an alternative name ("Parchi").
+- The name is "Aliya ki Party" (renamed from "Secret Santa"). The user rejected an alternative name ("Parchi").
 - The user rejected two looks: a plain white form ("very generic") and an emoji-heavy kiddy festive look.
 
 ## Evidence on Hand

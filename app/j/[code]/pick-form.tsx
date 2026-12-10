@@ -71,7 +71,7 @@ async function saveCard(party: string, no: string, name: string, wish: string) {
   for (const l of wishLines) { ctx.fillText(l, pad, y); y += 60; }
 
   const blob = await new Promise<Blob>((ok) => c.toBlob((b) => ok(b!), "image/png"));
-  const file = new File([blob], `secret-santa-${no}.png`, { type: "image/png" });
+  const file = new File([blob], `aliya-ki-party-${no}.png`, { type: "image/png" });
   // Phones: the share sheet has "Save image" (goes to Photos on iOS). Elsewhere: plain download.
   if (navigator.canShare?.({ files: [file] })) {
     try { await navigator.share({ files: [file] }); return; } catch (e) { if ((e as Error).name === "AbortError") return; }
