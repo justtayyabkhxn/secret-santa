@@ -122,29 +122,12 @@ export async function pickName(
   const me = g.participants.find((p) => p.token === token);
   const giftee = me && g.participants.find((p) => p.token === me.giftTo);
   if (!me || !giftee) return { error: "Choose your name first." };
-  // Only the phone that joined as this person can pick for them. Entries without a device predate this rule.
-  if (me.device && me.device !== device)
-    return { error: "Pick from the phone you joined with." };
-
-  // Atomic claim keyed on device + network. Same Wi-Fi, different phones: each picks once.
-  // A device that already picked is blocked on any network, so switching to mobile data doesn't give a second pick.
+  // Open picking: any phone can pick as anyone. Atomic claim keeps it to one pick per name; ip/device kept for the record.
   const res = await col.updateOne(
-    {
-      _id: g._id,
-      "picks.device": { $ne: device },
-      "picks.token": { $ne: token },
-    },
+    { _id: g._id, "picks.token": { $ne: token } },
     { $push: { picks: { ip, device, token, at: new Date() } } },
   );
-  if (!res.modifiedCount) {
-    const now = await col.findOne({ _id: g._id }, { projection: { picks: 1 } });
-    return now?.picks?.some((p) => p.device === device)
-      ? {
-          error:
-            "You’ve already picked a name on this device. Only one pick is allowed.",
-        }
-      : { error: `${me.name} has already picked a name.` };
-  }
+  if (!res.modifiedCount) return { error: `${me.name} has already picked a name.` };
   return { name: giftee.name, wish: giftee.wishlist };
 }
 
