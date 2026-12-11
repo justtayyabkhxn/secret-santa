@@ -5,7 +5,7 @@ import { pickName } from "@/app/actions";
 import { Scratch } from "@/app/scratch";
 import { ErrorNote, IconCamera, Ticket, serial } from "@/app/ui";
 
-type Props = { code: string; party: string; head: ReactNode; pickedHere: boolean; people: { token: string; name: string }[] };
+type Props = { code: string; party: string; head: ReactNode; people: { token: string; name: string }[] };
 
 // Draws the revealed card onto a canvas and saves it as a PNG.
 async function saveCard(party: string, no: string, name: string, wish: string) {
@@ -71,7 +71,7 @@ async function saveCard(party: string, no: string, name: string, wish: string) {
   for (const l of wishLines) { ctx.fillText(l, pad, y); y += 60; }
 
   const blob = await new Promise<Blob>((ok) => c.toBlob((b) => ok(b!), "image/png"));
-  const file = new File([blob], `aliya-ki-party-${no}.png`, { type: "image/png" });
+  const file = new File([blob], `secret-santa-${no}.png`, { type: "image/png" });
   // Phones: the share sheet has "Save image" (goes to Photos on iOS). Elsewhere: plain download.
   if (navigator.canShare?.({ files: [file] })) {
     try { await navigator.share({ files: [file] }); return; } catch (e) { if ((e as Error).name === "AbortError") return; }
@@ -83,7 +83,7 @@ async function saveCard(party: string, no: string, name: string, wish: string) {
   URL.revokeObjectURL(a.href);
 }
 
-export function PickForm({ code, party, head, pickedHere, people }: Props) {
+export function PickForm({ code, party, head, people }: Props) {
   const [state, action, pending] = useActionState(pickName.bind(null, code), null);
   const [revealed, setRevealed] = useState(false);
 
@@ -117,16 +117,6 @@ export function PickForm({ code, party, head, pickedHere, people }: Props) {
     );
   }
 
-  if (pickedHere) {
-    return (
-      <Ticket>
-        {head}
-        <span className="stamp animate-stamp text-serial">Already picked</span>
-        <p className="mt-4 text-ink/70">You’ve already picked a name on this device. Each device gets one pick, so check your screenshot.</p>
-      </Ticket>
-    );
-  }
-
   return (
     <form
       onSubmit={(e) => {
@@ -140,7 +130,7 @@ export function PickForm({ code, party, head, pickedHere, people }: Props) {
           <>
             {state?.error && <ErrorNote>{state.error}</ErrorNote>}
             <button className="btn" disabled={pending || !people.length}>{pending ? "Picking…" : "Pick a name"}</button>
-            <p className="mt-2.5 text-center text-sm text-ink/60">One pick per person and per device. Have your screenshot ready.</p>
+            <p className="mt-2.5 text-center text-sm text-ink/60">One pick per name. Have your screenshot ready.</p>
           </>
         }
       >
@@ -150,7 +140,7 @@ export function PickForm({ code, party, head, pickedHere, people }: Props) {
           <option value="" disabled>Choose your name</option>
           {people.map((p) => <option key={p.token} value={p.token}>{p.name}</option>)}
         </select>
-        {!people.length && <p className="mt-2 text-ink/60">Nothing to pick on this device. Open this link on the phone you joined with.</p>}
+        {!people.length && <p className="mt-2 text-ink/60">Everyone has picked.</p>}
       </Ticket>
     </form>
   );
